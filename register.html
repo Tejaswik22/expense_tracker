@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - ExpenseTracker</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-gray-50 flex items-center justify-center min-h-screen p-4">
+    <div class="bg-white p-8 rounded-2xl shadow-xl w-full max-w-md border border-gray-100">
+        <div class="text-center mb-8">
+            <div class="inline-flex items-center justify-center bg-blue-600 p-3 rounded-xl text-white mb-4">
+                <i class="fas fa-user-plus fa-2x"></i>
+            </div>
+            <h1 class="text-2xl font-bold text-gray-900">Create Account</h1>
+            <p class="text-gray-500">Start managing your finances today.</p>
+        </div>
+
+        <form id="register-form" class="space-y-4">
+            <div>
+                <label class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-1">Username</label>
+                <div class="relative">
+                    <span class="absolute left-3 top-3 text-gray-400"><i class="fas fa-user"></i></span>
+                    <input type="text" id="reg-username" class="w-full border border-gray-200 rounded-xl pl-10 pr-4 py-2.5 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-all" placeholder="Enter your username" required>
+                </div>
+            </div>
+            <div>
+                <label class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-1">Email</label>
+                <div class="relative">
+                    <span class="absolute left-3 top-3 text-gray-400"><i class="fas fa-envelope"></i></span>
+                    <input type="email" id="reg-email" class="w-full border border-gray-200 rounded-xl pl-10 pr-4 py-2.5 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-all" placeholder="Enter your email" required>
+                </div>
+            </div>
+            <div>
+                <label class="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-1">Password</label>
+                <div class="relative">
+                    <span class="absolute left-3 top-3 text-gray-400"><i class="fas fa-lock"></i></span>
+                    <input type="password" id="reg-password" class="w-full border border-gray-200 rounded-xl pl-10 pr-4 py-2.5 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-all" placeholder="••••••••" required>
+                </div>
+            </div>
+            <div id="register-error" class="text-red-500 text-sm hidden">Registration failed</div>
+            <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded-xl transition-all shadow-lg shadow-blue-100 mt-2">Register</button>
+        </form>
+
+        <div class="mt-8 text-center">
+            <p class="text-gray-500 text-sm">Already have an account? <a href="login.html" class="text-blue-600 font-bold hover:underline">Log in</a></p>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('register-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const username = document.getElementById('reg-username').value;
+            const email = document.getElementById('reg-email').value;
+            const password = document.getElementById('reg-password').value;
+            const errorMsg = document.getElementById('register-error');
+
+            try {
+                const response = await fetch('api/register.php', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, email, password })
+                });
+
+                if (response.ok) {
+                    alert('Registration successful! Please log in.');
+                    window.location.href = 'login.html';
+                } else {
+                    const data = await response.json();
+                    errorMsg.textContent = data.error || 'Registration failed';
+                    errorMsg.classList.remove('hidden');
+                }
+            } catch (error) {
+                console.error('Error registering:', error);
+            }
+        });
+    </script>
+</body>
+</html>
